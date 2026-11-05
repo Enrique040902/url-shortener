@@ -1,36 +1,59 @@
+import { randomBytes, randomUUID } from "node:crypto";
+import { URL } from 'node:url';
 import { uuidv7 } from "uuidv7";
-import { randomBytes } from "node:crypto";
+import { DuplicateShortCodeError, InvalidURLError } from "../errors/errors.js";
 import { saveShortCode } from "../models/shortenerModel.js";
-import { DuplicateShortCodeError } from "../models/errors.js";
+
 
 export const generateShortUrl = async (url) => {
-  const uuid = uuidv7();
-  const NUMER_BYTES = 6;
-  const shortRandomCode = randomBytes(NUMER_BYTES).toString('base64url');
-
   try {
-    const { rows } = await saveShortCode({ uuid, url, shortRandomCode });
-    return rows[0];
-  } catch (e) {
-    if (e instanceof DuplicateShortCodeError) {
-      return await generateNewCode(url);
+    if (!URL.canParse(url)) throw new InvalidURLError('Invalid URL');
+     
+    const validUrl = new URL(url);
+    const serializedUrl = validUrl.href;
+
+    if (!serializedUrl.startsWith('https://') && !serializedUrl.startsWith('http://')) throw new InvalidURLError('No stars with https/https.')
+
+    if (!isValidHttpUrl(validUrl.protocol)) throw new InvalidURLError('Invalid URL');
+
+    const uuid = uuidv7();
+    const NUMER_BYTES = 6;
+    const MAX_ATTEMPTS = 5;
+    const shortRandomCode = randomBytes(NUMER_BYTES).toString('base64url');
+
+    for (let i = 0; i < MAX_ATTEMPTS; i++) {
+      try {
+        const { rows } = await saveShortCode({ uuid, url, shortRandomCode });
+        const response = {
+          shortCode: rows[0].shortCode,
+          longUrl: rows[0].longUrl
+        };
+
+        console.log(`intentos: ${i}`)
+
+        return response;
+      } catch (e) {
+        if (e instanceof DuplicateShortCodeError && i === MAX_ATTEMPTS) {
+          console.log(`reintentos ${i}`);
+          continue;
+        }
+
+        throw e;
+      }
     };
+
+  } catch (e) {
+    if (e instanceof DuplicateShortCodeError) throw e;
+
+    if (e instanceof InvalidURLError) throw e;
     throw new Error(e);
   };
 };
 
-const generateNewCode = async (url) => {
-  const MAX_ATTEMPTS = 5;
-  for (let i = 0; i < MAX_ATTEMPTS; i++) {
-    const uuid = uuidv7();
-    const shortRandomCode = randomBytes(6).toString('base64url');
-    try {
-      const { rows } = await saveShortCode({ uuid, url, shortRandomCode });
-      return rows[0];
-    } catch (e) {
-      if (!(e instanceof DuplicateShortCodeError)) throw e;
-    };
-  };
-
-  throw new Error('No se pudo generar un código único.');
+export const isValidHttpUrl = (protocol) => {
+  try {
+    return protocol === 'https:' || protocol === 'http:';
+  } catch (e) {
+    return false;
+  }
 };
