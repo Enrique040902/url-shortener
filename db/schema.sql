@@ -1,5 +1,4 @@
 -- SQLBook: Code
-DROP TABLE IF EXISTS urls;
 CREATE TABLE urls(
   id UUID PRIMARY KEY,
   long_url TEXT NOT NULL,
