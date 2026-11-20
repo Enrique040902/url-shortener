@@ -17,6 +17,20 @@ export class DuplicateShortCodeError extends Error {
 export class InvalidURLError extends Error {
   constructor(message) {
     super(message);
-    this.name = 'InvalidURL';
+    this.name = 'InvalidURLError';
+  }
+}
+
+export class MaxAttemptsError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'MaxAttemptsError'
+  }
+}
+
+export class UrlMaxLength extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'UrlMaxLength';
   }
 }
