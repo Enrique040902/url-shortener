@@ -2,8 +2,9 @@
 API REST para acortar direcciones URL, para poder poner un link corto y fácil de buscar.
 
 ## Ejemplo:
+
 **Entrada** -> *https://www.ejemplo.com/blog/categoria/titulo-del-articulo-muy-largo?utm_source=newsletter&utm_medium=email&utm_campaign=verano*
-**Salida** -> *https://www.midominio.com/v1/shorten/1234abcd*
+**Salida** -> *https://www.midominio.com/1234abcd*
 
 ## ¿Qué resuelve?
 Cuándo la URL es demasiado larga se necesita una forma más corta para poder compartirla y no una cadena muy larga, algo fácil de copiar y pegar ya sea en
@@ -19,14 +20,21 @@ un mensaje de texto o es las redes sociales.
 1. Clona el repositorio [URL Shortener](https://github.com/Enrique040902/url-shortener.git)
 2. Instalar las dependencias `npm install`
 3. Copiar el `.env.example` a un nuevo archivo `.env` con las credenciales necesarias
-4. Ejecutar `npm run dev`
+4. Crea la tabla en PostgreSQL
+  4.1. Ejecuta `psql -U <usuario> -d urls -f db/schema.sql`
+5. Ejecuta los test `npm test` 
+6. Ejecutar `npm run dev`
 
 **Nota** Para poder utilizar el archivo .http instala la extensión *REST Client*
+
+## ¿Qué hace? y ¿Qué no hace?
+- *¿Qué hace?* - Acorta URLs, maneja posibles colisiones y redirige al destino con el código 307
+- *¿Qué no hace AÚN?* - No tiene UI, no maneja expiraciones de links y no registra clics.
 
 ## Decisiones técnicas ⚙️
 
 ### Aleatorio vs Hash
-- Para este proyecto se eligió el aleatorio, se genera un código aleatorio de 8 bytes utilizando el módulo `node:crypto` y la función `randomBytes(n)`,
+- Para este proyecto se eligió el aleatorio, se genera un código aleatorio de 6 bytes utilizando el módulo `node:crypto` y la función `randomBytes(n)`,
   para generar un código realmente aleatorio. 
 - Para no validar constantemente si ya existe ese código en la base de datos, se deja que la bd rechace ese código haciendo de la columna de la tabla tenga un index `unique` para capturar el 
   código de error y reintentar no más de 5 veces.
@@ -43,6 +51,13 @@ un mensaje de texto o es las redes sociales.
 ### UUIDv4 vs UUIDv7
 - Se opto a utilizar el UUIDv7 por la manera en la que este se genera, ya que este es más fácil de ordenar debido a la marca de tiempo que incorpora, haciendo más sencillo ordenar
   y agregar indices para optimizar consultas en la base de datos, cosa de la cual carece la v4.
+
+### Arquitectura por capas.
+- Se pensó en una arquitectura por capas para poder separar las responsabilidades.
+  - **Router**: Rutas de la API
+  - **Controller**: Controla las peticiones HTTP
+  - **Service**: Aquí esta la lógica de negocio
+  - **Model**: Esta es la persistencia de los datos, la comunicación con la base de datos
 
 ## Próximos pasos 👣
 - [ ] Migrar de JavaScript a TypeScript
