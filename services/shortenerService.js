@@ -19,14 +19,14 @@ export const generateShortUrl = async (url, saveFn = saveShortCode) => {
 
     if (!isValidHttpUrl(validUrl.protocol)) throw new InvalidURLError('Invalid URL');
 
-    const NUMER_BYTES = 6;
+    const NUMBER_BYTES = 6;
     const MAX_ATTEMPTS = 5;
     let i = 1;
 
     for (i; i <= MAX_ATTEMPTS; i++) {
       try {
         const uuid = uuidv7();
-        const shortRandomCode = randomBytes(NUMER_BYTES).toString('base64url');
+        const shortRandomCode = randomBytes(NUMBER_BYTES).toString('base64url');
 
         const { rows } = await saveFn({ uuid, url: serializedUrl, shortRandomCode });
         const response = {
