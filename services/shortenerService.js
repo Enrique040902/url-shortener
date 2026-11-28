@@ -5,7 +5,7 @@ import { DuplicateShortCodeError, InvalidURLError, MaxAttemptsError, UrlMaxLengt
 import { getUrl, saveShortCode } from "../models/shortenerModel.js";
 
 
-export const generateShortUrl = async (url) => {
+export const generateShortUrl = async (url, saveFn = saveShortCode) => {
   const URL_MAX_LENGTH = 2083;
 
     if (!URL.canParse(url)) throw new InvalidURLError('Invalid URL');
@@ -28,7 +28,7 @@ export const generateShortUrl = async (url) => {
         const uuid = uuidv7();
         const shortRandomCode = randomBytes(NUMER_BYTES).toString('base64url');
 
-        const { rows } = await saveShortCode({ uuid, url: serializedUrl, shortRandomCode });
+        const { rows } = await saveFn({ uuid, url: serializedUrl, shortRandomCode });
         const response = {
           shortCode: rows[0].short_code,
           longUrl: rows[0].long_url
