@@ -21,6 +21,8 @@ un mensaje de texto o es las redes sociales.
 3. Copiar el `.env.example` a un nuevo archivo `.env` con las credenciales necesarias
 4. Ejecutar `npm run dev`
 
+**Nota** Para poder utilizar el archivo .http instala la extensión *REST Client*
+
 ## Decisiones técnicas ⚙️
 
 ### Aleatorio vs Hash
