@@ -15,6 +15,6 @@ export const saveShortCode = async (input) => {
     return await db.query(query, [uuid, url, shortRandomCode]);
   } catch (e) {
     if (isDuplicateShortCode(e)) throw new DuplicateShortCodeError('The code already exists');
-    else throw new Error(e);
+    else throw e;
   }
 }

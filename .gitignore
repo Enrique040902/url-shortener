@@ -7,3 +7,4 @@ repomix-output.xml
 *.log
 .vscode
 .vscode.*
+dist/
