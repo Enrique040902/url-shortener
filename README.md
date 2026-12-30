@@ -60,7 +60,7 @@ un mensaje de texto o es las redes sociales.
   - **Model**: Esta es la persistencia de los datos, la comunicación con la base de datos
 
 ## Próximos pasos 👣
-- [ ] Migrar de JavaScript a TypeScript
+- [ ✔️ ] Migrar de JavaScript a TypeScript
 
 ### V2
 - [ ] Agregar los alias para reconocer sin poner el código.
