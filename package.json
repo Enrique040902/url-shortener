@@ -16,7 +16,8 @@
   "scripts": {
     "dev": "node --watch --env-file=.env server.js",
     "test": "node --test --env-file=.env",
-    "start": "node server.js"
+    "start": "node server.js",
+    "hot-compile": "npx tsc --noEmit --watch"
   },
   "dependencies": {
     "express": "5.3.0",
