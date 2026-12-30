@@ -1,11 +1,11 @@
 /**
  * Express config file
  */
-import express, { json } from "express";
+import express, { Application, json } from "express";
 import shortenerRouter from "./routes/shortenerRoutes.js";
 import errorHandler from "./middlewares/error.js";
 
-const app = express();
+const app: Application = express();
 
 app.use(json());
 

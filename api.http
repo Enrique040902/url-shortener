@@ -18,7 +18,7 @@ Content-Type: application/json
 ###
 
 # Get short code url
-GET http://localhost:3000/DDvf0RH- HTTP/1.1
+GET http://localhost:3000/lDnYmMFs HTTP/1.1
 
 ###
 
