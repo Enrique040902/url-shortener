@@ -1,7 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { generateShortUrl } from '../services/shortenerService.js';
-import { DuplicateShortCodeError, MaxAttemptsError } from '../errors/errors.js';
+import { generateShortUrl } from '../src//services/shortenerService.js';
+import { DuplicateShortCodeError, MaxAttemptsError } from '../src/errors/errors.js';
 
 describe('Shortener Service - Manejor de colisiones (Unitario)', () => {
   test('debe de reintentar y tener exito al 3er intento tras dos colisiones', async () => {

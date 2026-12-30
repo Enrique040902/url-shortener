@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { after, describe, test } from "node:test";
 import request from "supertest";
-import app from "../app.js";
-import db from "../db/connection.js";
+import app from "../src/app.js";
+import db from "../src/db/connection.js";
 
 describe('POST /v1/shorten', () => {
   // Probando un caso exitoso
@@ -17,7 +17,7 @@ describe('POST /v1/shorten', () => {
   });
 
   // El caso invalido o sin body
-  test('deberia responder 400 ya que el body no esta o no esta la propieda url', async () => {
+  test('Debería responder 400 ya que el body no esta o no esta la propiedad url', async () => {
     const response = await request(app)
       .post('/v1/shorten')
       .send({});
