@@ -1,11 +1,11 @@
-import { Pool } from "pg";
+import { Pool, PoolConfig } from "pg";
 
-const config = {
+const config: PoolConfig = {
   user: process.env.PSQL_USER,
   host: process.env.PSQL_HOST,
   database: process.env.PSQL_DB,
   password: process.env.PSQL_PASSWORD,
-  port: process.env.PSQL_PORT,
+  port: Number(process.env.PSQL_PORT),
   max: 20
 };
 
