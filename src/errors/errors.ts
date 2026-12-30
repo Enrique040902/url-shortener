@@ -46,3 +46,14 @@ export class UrlMaxLength extends Error {
 		this.name = 'UrlMaxLength'
 	}
 }
+
+export class HttpError extends Error {
+
+  readonly status: number 
+
+  constructor(message: string, status: number) {
+    super(message)
+
+    this.status = status
+  }
+}
