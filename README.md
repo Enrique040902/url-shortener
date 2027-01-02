@@ -66,6 +66,7 @@ un mensaje de texto o es las redes sociales.
 - [ ] Agregar los alias para reconocer sin poner el código.
 - [ ] Expiración de los links después de una cierta cantidad de tiempo.
 - [ ] Agregar stats como contabilizar los clics de los links.
+- [ ] Limites de peticiones en el POST
 ### Posibles versiones futuras
 - [ ] Agregar cuentas para usuarios
 - [ ] Deduplicación por usuario
